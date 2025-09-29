@@ -1,0 +1,44 @@
+services:
+  zentra-rabbitmq-email-service:
+    image: rabbitmq:3.13.6-management-alpine
+    container_name: zentra-rabbitmq-email-service
+    ports:
+      - 5672:5672 # AMQP Port
+      - 15672:15672 # RabbitMQ Management UI
+      - 15692:15692 # RabbitMQ Prometheus plugin
+    environment:
+      - CONFIG_FILE=/etc/rabbitmq/rabbitmq.conf
+    volumes:
+      - type: bind
+        source: ./conf/rabbitmq.conf
+        target: /etc/rabbitmq/rabbitmq.config
+      - type: volume
+        source: zentra-rabbitmq-email-service-data
+        target: /var/lib/rabbitmq
+    networks:
+      - zentra-network
+  zentra-email-service:
+    image: zentra-email-service:latest
+    container_name: zentra-email-service
+    ports:
+      - "5736:5736"
+    networks:
+      - zentra-network
+    environment:
+      - ZENTRA_APP_STATUS=DEVELOPMENT
+      - ZENTRA_EMAIL_SERVICE_WORKSPACE=/app/workspace
+    depends_on:
+      - zentra-rabbitmq-email-service
+    volumes:
+      - ./workspace:/app/workspace
+    restart: on-failure
+
+volumes:
+  zentra-rabbitmq-email-service-data:
+    name: zentra-rabbitmq-email-service-data
+    external: true
+
+networks:
+  zentra-network:
+    name: zentra-network
+    external: true
