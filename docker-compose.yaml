@@ -21,22 +21,26 @@ services:
     image: zentra-email-service:latest
     container_name: zentra-email-service
     ports:
-      - "5736:5736"
+      - "5737:5736"
     networks:
       - zentra-network
     environment:
-      - ZENTRA_APP_STATUS=DEVELOPMENT
-      - ZENTRA_EMAIL_SERVICE_WORKSPACE=/app/workspace
+      - ZENTRA_APP_STATUS=PRODUCTION
+      - ZENTRA_CONFIG_ADDRESS=[vault_address]
+      - ZENTRA_CONFIG_TOKEN=[vault_token]
     depends_on:
       - zentra-rabbitmq-email-service
     volumes:
       - ./workspace:/app/workspace
+      - zentra-email-service-logs:/app
     restart: on-failure
 
 volumes:
   zentra-rabbitmq-email-service-data:
     name: zentra-rabbitmq-email-service-data
     external: true
+  zentra-email-service-logs:
+    name: zentra-email-service-logs
 
 networks:
   zentra-network:

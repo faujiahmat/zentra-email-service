@@ -33,9 +33,9 @@ func setUpForNonDevelopment(appStatus string) *Config {
 	}
 
 	oauthConf := new(oauth)
-	oauthConf.ClientId = oauthSecrets.Data["GMAIL_CLIENT_ID"].(string)
-	oauthConf.ClientSecret = oauthSecrets.Data["GMAIL_CLIENT_SECRET"].(string)
-	oauthConf.RefreshToken = oauthSecrets.Data["GMAIL_REFRESH_TOKEN"].(string)
+	oauthConf.ClientId = oauthSecrets.Data["GOOGLE_CLIENT_ID"].(string)
+	oauthConf.ClientSecret = oauthSecrets.Data["GOOGLE_CLIENT_SECRET"].(string)
+	oauthConf.RefreshToken = oauthSecrets.Data["GOOGLE_REFRESH_TOKEN"].(string)
 
 	rabbitMQEmailServiceConf := new(rabbitMQEmailService)
 	rabbitMQEmailServiceConf.DSN = rabbitMQEmailServiceSecrets.Data["DSN"].(string)
